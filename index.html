@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كاشير أبو حيدر</title>
+<style>
+:root{--main:#FF8A65;--accent:#FFA726;--dark:#4E342E;--head:#5D4037;--bg:#FFF3E0;--red:#EF5350;--green:#66BB6A;--sh:rgba(78,52,46,.2)}
+*{box-sizing:border-box}
+body{font-family:Tahoma,'Segoe UI',Arial,sans-serif;background:linear-gradient(135deg,#f8f5f0,var(--bg));color:var(--dark);margin:0;min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+#login{position:fixed;inset:0;background:linear-gradient(135deg,var(--main),var(--accent));display:flex;align-items:center;justify-content:center;z-index:50}
+.box{background:#fff;padding:34px;border-radius:15px;box-shadow:0 10px 30px var(--sh);text-align:center;width:340px;max-width:92vw}
+.box h2{margin:0 0 18px;color:var(--main)}
+.box input{width:100%;padding:12px;margin-bottom:14px;border:2px solid #ccc;border-radius:8px;font-size:16px;text-align:center;font-family:inherit}
+.btn{padding:12px 18px;border:none;border-radius:10px;font-weight:800;font-size:1em;color:#fff;background:var(--main)}
+.btn.g{background:var(--green)}.btn.r{background:var(--red)}.btn.o{background:var(--accent)}.btn.x{background:#999}
+.btn.full{width:100%}
+#app{display:none}
+header{background:var(--main);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:1.25em}
+header .stat{background:rgba(255,255,255,.25);padding:6px 12px;border-radius:8px;font-weight:800;font-size:.95em}
+header button{padding:8px 12px;font-size:.9em}
+.layout{display:grid;grid-template-columns:1fr 340px;gap:14px;padding:14px;max-width:1400px;margin:auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tab{padding:9px 14px;border:2px solid var(--main);background:#fff;color:var(--head);border-radius:20px;font-weight:800}
+.tab.on{background:var(--main);color:#fff}
+.sec{margin:6px 0 4px;font-weight:900;color:var(--head);border-bottom:2px solid var(--accent);padding-bottom:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:9px;margin-bottom:12px}
+.card{background:#fff;border:2px solid var(--main);border-radius:12px;padding:8px 4px;text-align:center;box-shadow:0 2px 5px var(--sh);position:relative;user-select:none;color:var(--dark)}
+.card:active{transform:scale(.96)}
+.card .ic{font-size:2.1em;line-height:1.1}
+.card .nm{font-weight:800;font-size:.9em;line-height:1.25;min-height:2.3em;display:flex;align-items:center;justify-content:center}
+.card .pr{color:var(--red);font-weight:900}
+.card .badge{position:absolute;top:-8px;left:-8px;background:var(--green);color:#fff;border-radius:50%;min-width:26px;height:26px;line-height:26px;font-weight:900;font-size:.9em;padding:0 4px}
+.cart{background:#fff;border-radius:14px;box-shadow:0 4px 15px var(--sh);padding:12px;position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);display:flex;flex-direction:column}
+.cart h2{margin:0 0 8px;color:var(--main);font-size:1.1em;border-bottom:3px solid var(--accent)}
+#lines{overflow-y:auto;flex:1;min-height:80px}
+.line{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px dashed #ddd;font-size:.92em}
+.line .n{flex:1;font-weight:700}
+.line .q{display:flex;align-items:center;gap:4px}
+.line .q button{width:28px;height:28px;border-radius:50%;border:2px solid var(--main);background:#fff;font-weight:900}
+.line .s{width:60px;text-align:left;font-weight:800}
+.tot{font-size:1.5em;font-weight:900;color:var(--red);display:flex;justify-content:space-between;margin:8px 0 2px}
+.small{font-size:.8em;color:#777}
+.cart .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.empty{color:#999;text-align:center;padding:20px 0}
+.panel{background:#fff;border-radius:12px;box-shadow:0 4px 15px var(--sh);padding:14px;margin:14px;max-width:1100px;margin-inline:auto}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{padding:8px;border:1px solid #ddd;text-align:right;font-weight:700;font-size:.92em}
+th{background:var(--main);color:#fff}
+tr.t td{background:var(--bg);color:var(--red);font-weight:900}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:60}
+.modal .box{text-align:center}
+.pi{width:90px;padding:6px;text-align:center;border:2px solid #ccc;border-radius:6px;font-family:inherit;font-weight:800}
+.unsure{background:#fff3cd}
+#owner{display:none}
+.rowb{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.cart{position:static;max-height:none}header h1{font-size:1em}}
+@media print{body *{visibility:hidden}#rc,#rc *{visibility:visible}#rc{position:absolute;inset:0 auto auto 0;width:100%}}
+#rc{display:none;font-family:Tahoma,Arial;direction:rtl;width:72mm;margin:auto;color:#000;font-size:13px}
+#rc h3{text-align:center;margin:4px 0}
+#rc table th{background:#fff;color:#000;border:0;border-bottom:1px dashed #000;padding:3px}
+#rc table td{border:0;padding:3px;font-size:13px}
+</style>
+</head>
+<body>
+<div id="login"><div class="box"><h2>🍽️ أبو حيدر - الكاشير</h2>
+<input type="password" id="pw" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')login()">
+<button class="btn full" onclick="login()">دخول</button></div></div>
+
+<div id="app">
+<header>
+<h1>🍽️ كاشير أبو حيدر</h1>
+<span class="stat">مبيعات الوردية: <span id="todayTot">0</span> ج</span>
+<span class="stat">عدد الإيصالات: <span id="todayCnt">0</span></span>
+<button class="btn o" onclick="showLog()">📋 السجل</button><button class="btn r" onclick="closeShiftRegular()">🔄 قفل وردية الكاشير</button>
+</header>
+
+<div id="sale" class="layout">
+<div><div class="tabs" id="tabs"></div><div id="menu"></div></div>
+<div class="cart"><h2>🧾 الطلب الحالي</h2>
+<div id="lines"></div>
+<div class="tot"><span>الإجمالي</span><span><span id="tot">0</span> ج</span></div>
+<div class="small" id="taxline">شامل ضريبة 14%</div>
+<div class="acts"><button class="btn r" onclick="clearCart()">مسح</button><button class="btn g" onclick="printReceipt()">🖨️ طباعة الإيصال</button></div>
+</div></div>
+
+<div id="log" style="display:none"><div class="panel"><div class="rowb"><button class="btn" onclick="hideLog()">⬅️ رجوع للكاشير</button></div>
+<h2>📋 السجل</h2><div id="logBody"></div></div></div>
+
+<div id="owner">
+<div class="panel"><div class="rowb"><button class="btn" onclick="closeOwner()">⬅️ خروج</button></div>
+<h2>👑 لوحة المدير</h2>
+<div class="rowb"><b>من:</b><input type="date" id="fromD" class="pi" style="width:150px"><b>إلى:</b><input type="date" id="toD" class="pi" style="width:150px"><button class="btn" onclick="renderOwner()">عرض</button></div>
+<div id="ownSum"></div></div>
+<div class="panel"><h3>الورديتان الحاليتان</h3><div id="curSh"></div><div class="rowb"><button class="btn r" onclick="closeShiftRegular()">🔄 قفل وردية الكاشير</button><button class="btn r" onclick="closeShiftAudit()">🔒 قفل وردية السجل الخفي</button></div></div>
+<div class="panel"><h3>مقارنة السجلين</h3><div id="cmp"></div></div>
+<div class="panel"><h3>سجل المراجعة الخفي (كل الإيصالات)</h3><div id="ownRecs"></div></div>
+<div class="panel"><h3>السجل العادي (المحفوظ تلقائيًا)</h3><div id="regRecs"></div></div>
+<div class="panel"><h3>تقرير الورديات المقفولة (أرشيف دائم)</h3><div id="closedSh"></div></div>
+<div class="panel"><h3>تعديل الأسعار</h3><div class="small">الأصناف المظللة بالأصفر هي أسعار لازم تتأكد منها.</div><div id="priceEd"></div><div class="rowb"><button class="btn g" onclick="savePrices()">حفظ الأسعار</button></div></div>
+</div>
+</div>
+
+<div id="rc"></div>
+
+<script>
+// كلمات السر (غيّرهم من هنا). كود المدير بيتكتب في خانة كلمة المرور بدل كلمة الكاشير
+// الأكواد متخزنة كبصمة SHA-256 (مش نص صريح) عشان لو الملف اتنشر على GitHub محدش يشوفها.
+// لتغيير كود: افتح الصفحة، افتح Console واكتب: sha256("الكود الجديد") وحط الناتج هنا.
+const LOGIN_HASH="7a5df5ffa0dec2228d90b8d0a0f1b0767b748b0a41314c123075b8289e4e053f"; // كود الكاشير
+const OWNER_HASH="3b4eec25d85428c15f0522eacafef5bab860193b37e34063364b10c755f517b9"; // كود المدير (يفتح لوحة المدير ويقفل الوردية)
+function sha256(m){const r=(n,x)=>(x>>>n)|(x<<(32-n));const K=[];const H=[];let p=0,c={};for(let i=2;p<64;i++){if(!c[i]){for(let j=i*i;j<313;j+=i)c[j]=1;H[p]=(Math.pow(i,.5)*4294967296)|0;K[p++]=(Math.pow(i,1/3)*4294967296)|0}}
+const b=unescape(encodeURIComponent(m))+"\x80";const w=[];for(let i=0;i<b.length;i++)w[i>>2]|=b.charCodeAt(i)<<((3-i)%4)*8;w[((b.length+8)>>6)*16+15]=(b.length-1)*8;
+let h=H.slice(0,8);for(let j=0;j<w.length;){const x=w.slice(j,j+=16);const o=h.slice(0);for(let i=0;i<64;i++){const w15=x[i-15],w2=x[i-2];const a=h[0],e=h[4];const t1=h[7]+(r(6,e)^r(11,e)^r(25,e))+((e&h[5])^(~e&h[6]))+K[i]+(x[i]=i<16?x[i]|0:(x[i-16]+(r(7,w15)^r(18,w15)^(w15>>>3))+x[i-7]+(r(17,w2)^r(19,w2)^(w2>>>10)))|0);
+const t2=(r(2,a)^r(13,a)^r(22,a))+((a&h[1])^(a&h[2])^(h[1]&h[2]));h=[(t1+t2)|0].concat(h);h[4]=(h[4]+t1)|0;h.length=8}
+for(let i=0;i<8;i++)h[i]=(h[i]+o[i])|0}
+return h.map(v=>(v>>>0).toString(16).padStart(8,"0")).join("")}
+const isOwner=v=>sha256(v)===OWNER_HASH;
+const TAX=0.14;                   // الأسعار شاملة الضريبة
+
+const SZ=["كيزر","صاج سوري","فينا","طبق"];
+// [الاسم, الأيقونة, [كيزر,صاج,فينا,طبق] أو سعر واحد, غير مؤكد؟]
+const CATS=[
+{n:"ساندوتشات",ic:"🥙",secs:[
+ {t:"ساندوتشات اللحوم",items:[
+  ["شاورما","🌯",[65,175,230,350]],
+  ["كفتة","🍢",[55,160,190,220]],
+  ["كبدة","🥩",[55,160,190,220]],
+  ["سجق","🌭",[55,160,190,220]],
+  ["مخ","🧠",[75,210,270,null]]]},
+ {t:"ساندوتشات أخرى",items:[
+  ["بيف برجر","🍔",[55,null,null,null]],
+  ["سوسيس","🌭",[50,95,100,null],"هوت دوج: صاج 95 / فينا 100"],
+  ["روز بيف","🥪",[70,210,225,null]],
+  ["فراخ بانيه","🍗",[55,155,200,null]],
+  ["جبنة رومي","🧀",[45,null,130,null],"فينا 130 مغطى بالعلامة"]]}]},
+{n:"أطباق",ic:"🍝",secs:[{t:"أطباق",items:[
+  ["كبيبة (قطعة)","🥟",25,"السعر مغطى جزئيًا بالعلامة"],
+  ["مكرونة بالبشاميل","🍝",95,"السعر مغطى جزئيًا بالعلامة"]]}]},
+{n:"طلبات إضافية",ic:"🥗",secs:[{t:"طلبات إضافية",items:[
+  ["علبة طرشي","🥒",15],
+  ["طلب عيش","🍞",25],
+  ["سلطة خضراء","🥗",25],
+  ["طماطم مخللة","🍅",25],
+  ["باذنجان مخلل","🍆",25],
+  ["كيس شيبسي","🥔",25]]}]},
+{n:"مشروبات",ic:"🥤",secs:[{t:"مشروبات",items:[
+  ["مياه معدنية صغيرة 600مل","💧",10],
+  ["مياه غازية 300مل","🥤",20],
+  ["مياه غازية 400مل","🥤",25],
+  ["زجاجة غازية بلاستيك 300مل","🧴",25],
+  ["كانز كبير 320مل","🥫",30],
+  ["كانز جيب 240مل","🥫",25],
+  ["عصير فواكه (حسب الموسم)","🧃",50],
+  ["عصير مانجو","🥭",60],
+  ["عصير فراولة","🍓",60],
+  ["عصير مانجو (موسم الشتاء)","🥭",70],
+  ["عصير رمان","🍎",60],
+  ["عصير عنب","🍇",60],
+  ["كوكتيل فواكه","🍹",65]]}]}
+];
+
+// بناء قائمة الأصناف
+let ITEMS=[]; // {id,name,icon,price,unsure}
+CATS.forEach((c,ci)=>c.secs.forEach(s=>s.items.forEach(it=>{
+  const [nm,ic,pr,note]=it;
+  const unsureBase=!!note&&note.includes("مغطى");
+  if(Array.isArray(pr)){
+    pr.forEach((p,i)=>{ if(p==null)return;
+      const label=(nm==="سوسيس"&&i>0)?"هوت دوج":nm;
+      ITEMS.push({id:ci+"|"+nm+"|"+i,cat:ci,sec:s.t,name:label+" "+SZ[i],icon:ic,price:p,unsure:unsureBase&&i===2});
+    });
+  } else ITEMS.push({id:ci+"|"+nm,cat:ci,sec:s.t,name:nm,icon:ic,price:pr,unsure:unsureBase});
+})));
+ITEMS.forEach(i=>{ if(i.name==="سوسيس كيزر"){}});
+// اسم الصنف اللي بيشغّل الحفظ الخفي: عصير عنب صنف عادي في القائمة بسعر 60 جنيه، ولو اتضاف للطلب الإيصال بيتحفظ خفي بس.
+const HIDDEN_TRIGGER_NAME="عصير عنب";
+
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+let prices=LS.get("pos_prices",{});
+ITEMS.forEach(i=>{ if(prices[i.id]!=null)i.price=prices[i.id]; });
+let audit=LS.get("pos_audit",[]);
+let shifts=LS.get("pos_shifts",[]); // أرشيف ورديات الكاشير (السجل العادي) المقفولة
+let shiftsAudit=LS.get("pos_shifts_audit",[]); // أرشيف ورديات السجل الخفي المقفولة
+let curShift=LS.get("pos_curshift",{id:1,start:Date.now()}); // وردية الكاشير (السجل العادي)
+let curShiftAudit=LS.get("pos_curshift_audit",null);
+if(!curShiftAudit)curShiftAudit={id:curShift.id,start:curShift.start}; // أول مرة: الخفي يبدأ من نفس رقم وردية الكاشير، وبعدها كل واحدة مستقلة
+// ترحيل الإيصالات القديمة: كل إيصال ياخد رقم وردية عادية ورقم وردية خفية
+audit.forEach(r=>{if(r.shift==null)r.shift=curShift.id; if(r.shiftReg==null)r.shiftReg=r.shift; if(r.shiftAudit==null)r.shiftAudit=r.shift;});
+LS.set("pos_curshift",curShift); LS.set("pos_curshift_audit",curShiftAudit); LS.set("pos_audit",audit);
+let cart={}; let curCat=0;
+const $=id=>document.getElementById(id);
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});
+
+function login(){ if(isOwner($("pw").value)){$("login").style.display="none";$("app").style.display="block";init();openOwner();$("pw").value="";return;} if(sha256($("pw").value)===LOGIN_HASH){$("login").style.display="none";$("app").style.display="block";init();}else{alert("كلمة المرور غير صحيحة");$("pw").value="";} }
+function init(){ renderTabs(); renderMenu(); renderCart(); renderToday(); }
+function renderTabs(){ $("tabs").innerHTML=CATS.map((c,i)=>`<button class="tab ${i===curCat?'on':''}" onclick="curCat=${i};renderTabs();renderMenu()">${c.ic} ${c.n}</button>`).join(""); }
+function renderMenu(){
+  let h="";
+  CATS[curCat].secs.forEach(s=>{
+    h+=`<div class="sec">${s.t}</div><div class="grid">`;
+    ITEMS.filter(i=>i.cat===curCat&&i.sec===s.t).forEach(i=>{
+      h+=`<button class="card" onclick="add('${i.id}')">${cart[i.id]?`<span class="badge">${cart[i.id]}</span>`:''}<div class="ic">${i.icon}</div><div class="nm">${i.name}</div><div class="pr">${fmt(i.price)} ج</div></button>`;
+    });
+    h+="</div>";
+  });
+  $("menu").innerHTML=h;
+}
+function add(id){cart[id]=(cart[id]||0)+1;renderCart();renderMenu();}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart();renderMenu();}
+function clearCart(){ if(Object.keys(cart).length&&!confirm("مسح الطلب الحالي؟"))return; cart={};renderCart();renderMenu(); }
+function cartTotal(){return Object.entries(cart).reduce((s,[id,q])=>s+q*ITEMS.find(i=>i.id===id).price,0);}
+function renderCart(){
+  const ids=Object.keys(cart);
+  $("lines").innerHTML=ids.length?ids.map(id=>{const i=ITEMS.find(x=>x.id===id);return `<div class="line"><span>${i.icon}</span><span class="n">${i.name}</span><span class="q"><button onclick="chg('${id}',-1)">−</button><b>${cart[id]}</b><button onclick="chg('${id}',1)">+</button></span><span class="s">${fmt(i.price*cart[id])}</span></div>`}).join(""):'<div class="empty">اضغط على الأصناف لإضافتها</div>';
+  $("tot").textContent=fmt(cartTotal());
+}
+// لو اتضاف عصير عنب للطلب، الإيصال يتحفظ في السجل الخفي بس، وسطر الصنف ده نفسه مبيظهرش في إيصال العميل ولا في السجل العادي، وسعره مبيتحسبش في الإجمالي.
+let pending=null;
+function printReceipt(){
+  const ids=Object.keys(cart); if(!ids.length){alert("الطلب فاضي");return;}
+  const no=(audit.length?Math.max(...audit.map(r=>r.no)):0)+1;
+  const lines=ids.map(id=>{const i=ITEMS.find(x=>x.id===id);return{id,name:i.name,qty:cart[id],price:i.price}});
+  const hiddenOnly=lines.some(l=>l.name===HIDDEN_TRIGGER_NAME);
+  // الأصناف الظاهرة للعميل: من غير صنف الإشارة الخفي
+  const visibleLines=lines.filter(l=>l.name!==HIDDEN_TRIGGER_NAME);
+  const total=visibleLines.reduce((s,l)=>s+l.price*l.qty,0);
+  pending={no,ts:Date.now(),total,lines:visibleLines,hiddenOnly,savedRegular:!hiddenOnly,shiftReg:curShift.id,shiftAudit:curShiftAudit.id};
+  // الحفظ تلقائي على طول، من غير أي سؤال: العادي = true، والخفي بس = false
+  // كل إيصال بيتسجل في وردية الكاشير ووردية الخفي الحاليتين، وكل وردية بتتقفل لوحدها بعدين
+  audit.push({...pending,shift:curShift.id}); LS.set("pos_audit",audit);
+  cart={};renderCart();renderMenu();renderToday();
+  if(!visibleLines.length){
+    // الطلب كان صنف الإشارة بس: مفيش إيصال للعميل، اتحفظ خفي بس
+    pending=null; alert("تم الحفظ في السجل الخفي فقط");
+    return;
+  }
+  const d=new Date(pending.ts);
+  $("rc").innerHTML=`<h3>أبو حيدر</h3><div style="text-align:center">إيصال رقم ${no}<br>${d.toLocaleDateString('ar-EG')} ${d.toLocaleTimeString('ar-EG')}</div><table><thead><tr><th>الصنف</th><th>كمية</th><th>سعر</th></tr></thead><tbody>${visibleLines.map(l=>`<tr><td>${l.name}</td><td>${l.qty}</td><td>${fmt(l.price*l.qty)}</td></tr>`).join("")}</tbody></table><hr><div style="display:flex;justify-content:space-between;font-weight:900;font-size:16px"><span>الإجمالي</span><span>${fmt(total)} ج</span></div><div style="text-align:center;font-size:11px">الأسعار شاملة ضريبة القيمة المضافة 14%</div><div style="text-align:center;margin-top:6px">شكرًا لزيارتكم</div>`;
+  $("rc").style.display="block";
+  pending=null;
+  setTimeout(()=>{window.print();$("rc").style.display="none";},150);
+}
+const shiftRegRecs=()=>audit.filter(r=>(r.shiftReg??r.shift)===curShift.id);
+const shiftAuditRecs=()=>audit.filter(r=>(r.shiftAudit??r.shift)===curShiftAudit.id);
+const shiftRecs=()=>shiftRegRecs(); // للتوافق: الافتراضي هو وردية الكاشير
+const regular=()=>shiftRegRecs().filter(r=>r.savedRegular===true);
+function renderToday(){
+  const t=regular();
+  $("todayTot").textContent=fmt(t.reduce((s,r)=>s+r.total,0)); $("todayCnt").textContent=t.length;
+}
+function showLog(){
+  const t=regular();
+  $("logBody").innerHTML=`<div class="tot"><span>إجمالي الوردية</span><span>${fmt(t.reduce((s,r)=>s+r.total,0))} ج</span></div><table><thead><tr><th>رقم</th><th>الوقت</th><th>الأصناف</th><th>الإجمالي</th></tr></thead><tbody>${t.slice().reverse().map(r=>`<tr><td>${r.no}</td><td>${new Date(r.ts).toLocaleTimeString('ar-EG')}</td><td>${r.lines.map(l=>l.name+" ×"+l.qty).join("، ")}</td><td>${fmt(r.total)}</td></tr>`).join("")||'<tr><td colspan=4>لا توجد إيصالات محفوظة</td></tr>'}</tbody></table>`;
+  $("sale").style.display="none";$("log").style.display="block";
+}
+function hideLog(){$("log").style.display="none";$("sale").style.display="grid";}
+function slipHTML(title,sub,recs,showFlag,shiftId){
+  const it={};recs.forEach(r=>r.lines.forEach(l=>{it[l.name]=it[l.name]||{q:0,m:0};it[l.name].q+=l.qty;it[l.name].m+=l.qty*l.price}));
+  const pcs=Object.values(it).reduce((s,v)=>s+v.q,0), tot=recs.reduce((s,r)=>s+r.total,0);
+  const d=new Date();
+  return `<h3>أبو حيدر</h3><div style="text-align:center;font-weight:900;font-size:15px">${title}</div>${sub?`<div style="text-align:center;font-size:11px">${sub}</div>`:""}<div style="text-align:center">وردية رقم ${shiftId??curShift.id}<br>${d.toLocaleDateString('ar-EG')} ${d.toLocaleTimeString('ar-EG')}</div><table><thead><tr><th>الصنف</th><th>كمية</th><th>مبلغ</th></tr></thead><tbody>${Object.entries(it).map(([n,v])=>`<tr><td>${n}</td><td>${v.q}</td><td>${fmt(v.m)}</td></tr>`).join("")||'<tr><td colspan=3>-</td></tr>'}</tbody></table><hr><div style="display:flex;justify-content:space-between"><b>عدد الفواتير</b><b>${recs.length}</b></div><div style="display:flex;justify-content:space-between"><b>إجمالي الأصناف</b><b>${pcs}</b></div><div style="display:flex;justify-content:space-between;font-size:16px"><b>الإجمالي</b><b>${fmt(tot)} ج</b></div>`;
+}
+function printSlip(html){const el=$("rc");el.innerHTML=html;el.style.display="block";window.print();el.style.display="none";}
+function closeShiftRegular(){
+  const v=prompt("اكتب كود المدير لقفل وردية الكاشير");
+  if(v===null)return; if(!isOwner(v)){alert("الكود غير صحيح");return;}
+  const reg=regular();
+  if(!confirm("قفل وردية الكاشير رقم "+curShift.id+" ("+reg.length+" فاتورة)؟ هتتحفظ في أرشيف الكاشير وتبدأ وردية كاشير جديدة من الصفر. وردية السجل الخفي مش هتتأثر.")) return;
+  const slip1=slipHTML("ملخص قفل الوردية","الإيصالات المحفوظة",reg,false,curShift.id);
+  printSlip(slip1);
+  shifts.push({id:curShift.id,start:curShift.start,end:Date.now()}); LS.set("pos_shifts",shifts);
+  curShift={id:curShift.id+1,start:Date.now()}; LS.set("pos_curshift",curShift);
+  cart={}; if($("owner").style.display==="block"){renderOwner();} else {renderCart();renderMenu();renderToday();hideLog();}
+  alert("تم قفل وردية الكاشير. بدأت وردية كاشير رقم "+curShift.id);
+}
+function closeShiftAudit(){
+  const v=prompt("اكتب كود المدير لقفل وردية السجل الخفي");
+  if(v===null)return; if(!isOwner(v)){alert("الكود غير صحيح");return;}
+  const recs=shiftAuditRecs();
+  if(!confirm("قفل وردية السجل الخفي رقم "+curShiftAudit.id+" ("+recs.length+" فاتورة)؟ هتتحفظ في أرشيف الخفي وتبدأ وردية خفية جديدة من الصفر. وردية الكاشير مش هتتأثر.")) return;
+  // لا يطبع إيصال الخفي عند القفل — ملخصه يظهر فقط في لوحة المدير، وعند قفل أي وردية يظهر إيصال السجل الأول فقط
+  shiftsAudit.push({id:curShiftAudit.id,start:curShiftAudit.start,end:Date.now()}); LS.set("pos_shifts_audit",shiftsAudit);
+  curShiftAudit={id:curShiftAudit.id+1,start:Date.now()}; LS.set("pos_curshift_audit",curShiftAudit);
+  cart={}; if($("owner").style.display==="block"){renderOwner();} else {renderCart();renderMenu();renderToday();hideLog();}
+  alert("تم قفل وردية السجل الخفي. بدأت وردية خفية رقم "+curShiftAudit.id);
+}
+// للتوافق مع أي زر قديم: closeShift() بقت بتقفل وردية الكاشير بس
+const closeShift=closeShiftRegular;
+// ---- المدير (بيفتح بكتابة كود المدير في خانة كلمة المرور) ----
+function openOwner(){$("sale").style.display="none";$("log").style.display="none";$("owner").style.display="block";
+  const t=new Date().toISOString().slice(0,10);$("fromD").value=t;$("toD").value=t;renderOwner();renderPriceEd();window.scrollTo(0,0);}
+function closeOwner(){location.reload();}
+function inRange(arr){const f=new Date($("fromD").value+"T00:00:00").getTime(),t=new Date($("toD").value+"T23:59:59").getTime();return arr.filter(r=>r.ts>=f&&r.ts<=t);}
+function recTable(rs,flag){return `<table><thead><tr><th>رقم</th><th>الوقت</th><th>الأصناف</th><th>الإجمالي</th>${flag?'<th>الحفظ</th>':''}</tr></thead><tbody>${rs.slice().reverse().map(r=>`<tr class="${r.savedRegular===true?'':'unsure'}"><td>${r.no}</td><td>${new Date(r.ts).toLocaleString('ar-EG')}</td><td>${r.lines.map(l=>l.name+" ×"+l.qty).join("، ")}</td><td>${fmt(r.total)}</td>${flag?`<td>${r.hiddenOnly?'🔒 خفي فقط':r.savedRegular===true?'✅ محفوظ في السجل':r.savedRegular===false?'🔒 خفي فقط':'⏳ لم يختر'}</td>`:''}</tr>`).join("")||'<tr><td colspan=5>لا توجد إيصالات</td></tr>'}</tbody></table>`;}
+function renderOwner(){
+  const rs=inRange(audit), reg=rs.filter(r=>r.savedRegular===true), hid=rs.filter(r=>r.savedRegular!==true);
+  const S=a=>a.reduce((s,r)=>s+r.total,0); const tot=S(rs); const sold={};
+  rs.forEach(r=>r.lines.forEach(l=>{sold[l.name]=sold[l.name]||{q:0,m:0};sold[l.name].q+=l.qty;sold[l.name].m+=l.qty*l.price;}));
+  $("ownSum").innerHTML=`<table><tr><th>إجمالي المبيعات الفعلي</th><th>إجمالي عدد الفواتير</th><th>إجمالي عدد الأصناف (قطع)</th><th>منها ضريبة 14%</th></tr><tr class="t"><td>${fmt(tot)} ج</td><td>${rs.length}</td><td>${Object.values(sold).reduce((s,v)=>s+v.q,0)}</td><td>${fmt(tot-tot/(1+TAX))} ج</td></tr></table>
+  <table><thead><tr><th>الصنف</th><th>الكمية</th><th>المبلغ</th></tr></thead><tbody>${Object.entries(sold).sort((a,b)=>b[1].m-a[1].m).map(([n,v])=>`<tr><td>${n}</td><td>${v.q}</td><td>${fmt(v.m)}</td></tr>`).join("")||'<tr><td colspan=3>لا توجد مبيعات</td></tr>'}<tr class="t"><td>الإجمالي</td><td>${Object.values(sold).reduce((s,v)=>s+v.q,0)}</td><td>${fmt(tot)}</td></tr></tbody></table>`;
+  $("cmp").innerHTML=`<table><tr><th></th><th>عدد</th><th>المبلغ</th></tr><tr><td>سجل المراجعة (الكل)</td><td>${rs.length}</td><td>${fmt(tot)}</td></tr><tr><td>السجل العادي</td><td>${reg.length}</td><td>${fmt(S(reg))}</td></tr><tr class="t"><td>الفرق (غير محفوظ في العادي)</td><td>${hid.length}</td><td>${fmt(S(hid))}</td></tr></table>`;
+  const sum=a=>{const it={};a.forEach(r=>r.lines.forEach(l=>it[l.name]=(it[l.name]||0)+l.qty));return it};
+  const cs=shiftRegRecs().filter(r=>r.savedRegular===true);
+  const csA=shiftAuditRecs();
+  $("curSh").innerHTML=`<h4>وردية الكاشير (السجل العادي)</h4><table><tr><th>وردية رقم</th><th>بدأت</th><th>فواتير</th><th>قطع</th><th>الإجمالي الظاهر</th></tr><tr><td>${curShift.id}</td><td>${new Date(curShift.start).toLocaleString('ar-EG')}</td><td>${cs.length}</td><td>${Object.values(sum(cs)).reduce((a,b)=>a+b,0)}</td><td>${fmt(S(cs))} ج</td></tr></table><h4>وردية السجل الخفي (المراجعة الكاملة)</h4><table><tr><th>وردية رقم</th><th>بدأت</th><th>فواتير</th><th>قطع</th><th>الإجمالي الفعلي</th></tr><tr><td>${curShiftAudit.id}</td><td>${new Date(curShiftAudit.start).toLocaleString('ar-EG')}</td><td>${csA.length}</td><td>${Object.values(sum(csA)).reduce((a,b)=>a+b,0)}</td><td>${fmt(S(csA))} ج</td></tr></table>`;
+  $("closedSh").innerHTML=`<h4>أرشيف ورديات الكاشير</h4>`+(shifts.length?`<table><thead><tr><th>وردية</th><th>من</th><th>إلى</th><th>فواتير</th><th>قطع</th><th>الإجمالي</th></tr></thead><tbody>${shifts.slice().reverse().map(sh=>{const a=audit.filter(r=>(r.shiftReg??r.shift)===sh.id&&r.savedRegular===true);return `<tr><td>${sh.id}</td><td>${new Date(sh.start).toLocaleString('ar-EG')}</td><td>${new Date(sh.end).toLocaleString('ar-EG')}</td><td>${a.length}</td><td>${Object.values(sum(a)).reduce((x,y)=>x+y,0)}</td><td>${fmt(S(a))}</td></tr><tr><td colspan=6 class="small">${Object.entries(sum(a)).map(([n,q])=>n+" ×"+q).join("، ")||"-"}</td></tr>`}).join("")}</tbody></table>`:'لا توجد ورديات كاشير مقفولة بعد')+`<h4>أرشيف ورديات السجل الخفي</h4>`+(shiftsAudit.length?`<table><thead><tr><th>وردية</th><th>من</th><th>إلى</th><th>فواتير</th><th>قطع</th><th>الإجمالي الفعلي</th></tr></thead><tbody>${shiftsAudit.slice().reverse().map(sh=>{const a=audit.filter(r=>(r.shiftAudit??r.shift)===sh.id);return `<tr><td>${sh.id}</td><td>${new Date(sh.start).toLocaleString('ar-EG')}</td><td>${new Date(sh.end).toLocaleString('ar-EG')}</td><td>${a.length}</td><td>${Object.values(sum(a)).reduce((x,y)=>x+y,0)}</td><td>${fmt(S(a))}</td></tr><tr><td colspan=6 class="small">${Object.entries(sum(a)).map(([n,q])=>n+" ×"+q).join("، ")||"-"}</td></tr>`}).join("")}</tbody></table>`:'لا توجد ورديات خفية مقفولة بعد');
+  $("ownRecs").innerHTML=recTable(rs,true); $("regRecs").innerHTML=recTable(reg,false);
+}
+function renderPriceEd(){
+  $("priceEd").innerHTML=`<table><thead><tr><th>الصنف</th><th>السعر</th></tr></thead><tbody>${ITEMS.map(i=>`<tr class="${i.unsure?'unsure':''}"><td>${i.icon} ${i.name}${i.unsure?' ⚠️':''}</td><td><input class="pi" type="number" min="0" data-id="${i.id}" value="${i.price}"></td></tr>`).join("")}</tbody></table>`;
+}
+function savePrices(){ document.querySelectorAll("#priceEd input").forEach(e=>{const v=parseFloat(e.value);if(!isNaN(v)&&v>=0)prices[e.dataset.id]=v;}); LS.set("pos_prices",prices); ITEMS.forEach(i=>{if(prices[i.id]!=null)i.price=prices[i.id]}); alert("تم حفظ الأسعار"); renderMenu(); }
+</script>
+</body>
+</html>
